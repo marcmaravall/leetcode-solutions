@@ -7,7 +7,7 @@ public:
                    x/std::lcm(_a, _b) - x/std::lcm(_a, _c) - x/std::lcm(_b, _c) +
                    x/std::lcm(std::lcm(_a, _b), _c);
         };
-        long long left = 1, right = INT_MAX*2ULL;
+        long long left = 1, right = INT_MAX;
         while (left < right) {
             long long mid = left+(right-left)/2;
             if (freq(mid) < _n) {
