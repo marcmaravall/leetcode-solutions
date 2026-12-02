@@ -8,10 +8,11 @@ public:
     }
     
     void push(int x) {
-        if (m_index < m_elements.size()) {
+        const int size = m_elements.size();
+        if (m_index < size) {
             m_elements[m_index] = x;
         }
-        if (m_index < m_elements.size()) {
+        if (m_index < size) {
             m_index++;
         }
     }
