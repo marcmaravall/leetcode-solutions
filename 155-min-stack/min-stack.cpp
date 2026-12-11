@@ -1,32 +1,31 @@
 class MinStack {
 private:
-    std::stack<int> st;
-    std::stack<int> minSt;
+    std::vector<int> st, minSt;
 public:
     MinStack() {
-        minSt.push(INT_MAX);
+        minSt.push_back(INT_MAX);
     }
     
     void push(int value) {
-        if (value <= minSt.top()) {
-            minSt.push(value);
+        if (value <= minSt.back()) {
+            minSt.push_back(value);
         }
-        st.push(value);
+        st.push_back(value);
     }
     
     void pop() {
-        if (st.top() == minSt.top()) {
-            minSt.pop();
+        if (st.back() == minSt.back()) {
+            minSt.pop_back();
         }
-        st.pop();
+        st.pop_back();
     }
     
     int top() {
-        return st.top();
+        return st.back();
     }
     
     int getMin() {
-        return minSt.top();
+        return minSt.back();
     }
 };
 
