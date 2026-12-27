@@ -9,9 +9,6 @@ public:
         for (int x : nums) {
             a ^= x;
         }
-        if (a == 0) {
-            return true;
-        }
-        return false;
+        return a == 0;
     }
 };
